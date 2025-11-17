@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Munam 🎉</title>
+  <style>
+    :root{--accent:#ff6b6b;--glass:rgba(255,255,255,0.08);--glass-strong:rgba(255,255,255,0.12)}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{background: linear-gradient(135deg, #dceeff, #a8d8ff, #ffffff); color:#0b1a33;
+    }
+    .card{backdrop-filter: blur(6px);background:linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:20px;padding:28px;max-width:980px;width:92%;box-shadow:0 8px 30px rgba(0,0,0,0.5);position:relative;overflow:hidden}
+    header{display:flex;gap:18px;align-items:center}
+    .avatar{width:110px;height:110px;border-radius:14px;flex:0 0 110px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.45);border:4px solid rgba(255,255,255,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0;font-size:clamp(22px,3.3vw,36px);letter-spacing:0.6px}
+    p.lead{margin:6px 0 0;opacity:0.95}
+
+    .controls{margin-left:auto;text-align:right}
+    .btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:white;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,107,107,0.15)}
+
+    .main{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+    .left{flex:1 1 340px;min-width:260px}
+    .right{flex:0 0 300px;min-width:260px}
+
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:12px}
+    .timer{display:flex;gap:12px;justify-content:center;font-weight:700;font-size:20px}
+    .unit{min-width:64px;background:var(--glass);padding:12px;border-radius:10px;text-align:center}
+
+    .balloon{position:absolute;width:80px;height:110px;border-radius:50% 50% 50% 50%;transform-origin:center bottom;opacity:0.95}
+    .balloon::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-20px;width:2px;height:20px;background:rgba(255,255,255,0.25)}
+    /* different colored balloons placed in markup */
+
+    .cake{display:flex;align-items:center;gap:12px}
+    .cake .csvg{width:110px;height:110px}
+    .note{margin-top:10px;opacity:0.95}
+
+    /* floating animations */
+    @keyframes floatUp {0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+    .b1{left:8%;bottom:10%;animation:floatUp 5s ease-in-out infinite}
+    .b2{left:28%;bottom:6%;animation:floatUp 6s ease-in-out infinite}
+    .b3{right:12%;bottom:12%;animation:floatUp 5.8s ease-in-out infinite}
+    .b4{right:22%;bottom:8%;animation:floatUp 6.4s ease-in-out infinite}
+
+    /* responsive */
+    @media (max-width:720px){header{flex-direction:row;align-items:center}.controls{margin-left:8px}.main{flex-direction:column}.right{order:2}.left{order:1}}
+
+    /* subtle confetti pieces */
+    .confetti-piece{position:absolute;width:10px;height:14px;opacity:0.9;border-radius:2px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <!-- balloons -->
+    <div class="balloon b1" style="background:linear-gradient(180deg,#ff6b6b,#ff9a9a);left:6%;bottom:8%;"></div>
+    <div class="balloon b2" style="background:linear-gradient(180deg,#6bc1ff,#9adcff);left:26%;bottom:6%;width:68px;height:96px;"></div>
+    <div class="balloon b3" style="background:linear-gradient(180deg,#ffd36b,#ffe2a8);right:14%;bottom:10%;width:72px;height:100px;"></div>
+    <div class="balloon b4" style="background:linear-gradient(180deg,#b67cff,#d6b3ff);right:22%;bottom:6%;width:64px;height:92px;"></div>
+
+    <header>
+      <div class="avatar"><img src="munam.jpg" alt="Munam"></div>
+      <div>
+        <h1>Happy Birthday, <span style="color:var(--accent)">MUNAM</span> 🎉</h1>
+        <p class="lead">Wishing you a beautiful and amazing year ahead — modern, bright and filled with joy.</p>
+      </div>
+      <div class="controls">
+        <button class="btn" id="shareBtn">Share</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="left">
+        <div class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <div>
+              <h2 style="margin:0">Countdown to the Celebration</h2>
+              <div class="note">(Default: 7 days from now — change the date in the script if you want.)</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" id="playBtn">Light Candles</button>
+            </div>
+          </div>
+
+          <div style="margin-top:16px" class="timer" id="timer">
+            <div class="unit"><div id="days">00</div><div style="font-size:11px;opacity:0.8">Days</div></div>
+            <div class="unit"><div id="hours">00</div><div style="font-size:11px;opacity:0.8">Hours</div></div>
+            <div class="unit"><div id="minutes">00</div><div style="font-size:11px;opacity:0.8">Minutes</div></div>
+            <div class="unit"><div id="seconds">00</div><div style="font-size:11px;opacity:0.8">Seconds</div></div>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="panel">
+          <h3 style="margin-top:0">Make a Wish</h3>
+          <p style="margin:8px 0">Write a short birthday wish for Munam below and click send — the message will appear as a floating note.</p>
+          <textarea id="wishInput" rows="3" style="width:100%;resize:none;border-radius:8px;padding:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button class="btn" id="sendWish">Send Wish</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="panel" style="text-align:center">
+          <div class="cake">
+            <svg class="csvg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <rect x="18" y="60" width="84" height="30" rx="6" fill="#fff" opacity="0.9"/>
+                <rect x="26" y="44" width="68" height="18" rx="6" fill="#fff" opacity="0.95"/>
+                <g id="candles">
+                  <rect x="40" y="28" width="4" height="16" rx="2" fill="#ff6b6b"/>
+                  <rect x="58" y="28" width="4" height="16" rx="2" fill="#ffd36b"/>
+                  <rect x="76" y="28" width="4" height="16" rx="2" fill="#6bc1ff"/>
+                </g>
+                <g id="flames">
+                  <path d="M42 26 C43 22 49 22 49 26 C49 30 42 30 42 26" fill="#ffd36b" opacity="0.0"/>
+                  <path d="M60 26 C61 22 67 22 67 26 C67 30 60 30 60 26" fill="#ffd36b" opacity="0.0"/>
+                  <path d="M78 26 C79 22 85 22 85 26 C85 30 78 30 78 26" fill="#ffd36b" opacity="0.0"/>
+                </g>
+              </g>
+            </svg>
+            <div style="text-align:left">
+              <div style="font-weight:800;font-size:20px">Birthday Cake</div>
+              <div style="opacity:0.9">Click "Light Candles" to celebrate — confetti will fall!</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <button class="btn" id="downloadBtn">Download Card</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- confetti container -->
+    <div id="confetti"></div>
+
+  </div>
+
+  <script>
+    // Countdown default: 7 days from now
+    const target = new Date(); 
+
+    function updateTimer(){
+      const now = new Date();
+      const diff = Math.max(0, target - now);
+      const s = Math.floor(diff/1000)%60;
+      const m = Math.floor(diff/1000/60)%60;
+      const h = Math.floor(diff/1000/60/60)%24;
+      const d = Math.floor(diff/1000/60/60/24);
+      document.getElementById('days').textContent = String(d).padStart(2,'0');
+      document.getElementById('hours').textContent = String(h).padStart(2,'0');
+      document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+      document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+    }
+    updateTimer(); setInterval(updateTimer,1000);
+
+    // Light candles -> show flames + confetti
+    const playBtn = document.getElementById('playBtn');
+    playBtn.addEventListener('click',()=>{
+      const flames = document.querySelectorAll('#flames path');
+      flames.forEach(p=>p.style.opacity = '1');
+      // simple confetti generator
+      createConfetti(60);
+      setTimeout(()=>{flames.forEach(p=>p.style.opacity='0')},8000);
+    });
+
+    function createConfetti(n){
+      const c = document.getElementById('confetti');
+      for(let i=0;i<n;i++){
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random()*100 + '%';
+        el.style.top = '-10%';
+        el.style.transform = 'rotate('+Math.random()*360+'deg)';
+        el.style.background = ['#ff6b6b','#ffd36b','#6bc1ff','#b67cff'][Math.floor(Math.random()*4)];
+        el.style.width = (6+Math.random()*12)+'px';
+        el.style.height = (8+Math.random()*16)+'px';
+        el.style.opacity = 0.95;
+        c.appendChild(el);
+        animateConfetti(el);
+      }
+      // cleanup
+      setTimeout(()=>{c.innerHTML=''},7000);
+    }
+    function animateConfetti(el){
+      const endX = (Math.random()*200 - 100);
+      const duration = 4000 + Math.random()*3000;
+      el.animate([
+        {transform:'translateY(0) rotate(0deg)', opacity:1},
+        {transform:'translateY(100vh) translateX('+endX+'px) rotate('+ (Math.random()*720-360) +'deg)', opacity:0.9}
+      ],{duration:duration, easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+
+    // send wish -> floating note
+    document.getElementById('sendWish').addEventListener('click',()=>{
+      const text = document.getElementById('wishInput').value.trim();
+      if(!text) return;
+      const note = document.createElement('div');
+      note.textContent = text;
+      note.style.position='absolute'; note.style.left = (20 + Math.random()*60)+'%';
+      note.style.bottom = '8%'; note.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88))';
+      note.style.color='#111'; note.style.padding='10px 12px'; note.style.borderRadius='8px'; note.style.boxShadow='0 8px 24px rgba(0,0,0,0.25)';
+      note.style.opacity='0'; note.style.transform='translateY(20px)'; note.style.maxWidth='260px';
+      document.querySelector('.card').appendChild(note);
+      // animate
+      note.animate([{opacity:0, transform:'translateY(20px)'},{opacity:1, transform:'translateY(0)'}],{duration:600,easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=>{note.animate([{opacity:1},{opacity:0}],{duration:1200}); setTimeout(()=>note.remove(),1400)},4000);
+      document.getElementById('wishInput').value='';
+    });
+
+    // download card as image (basic)
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      alert('To download: take a screenshot of the page or use browser "Save as" -> Webpage, Complete.');
+    });
+
+    // Share btn simple copy
+    document.getElementById('shareBtn').addEventListener('click',()=>{
+      if(navigator.share){
+        navigator.share({title:'Happy Birthday MUNAM',text:'Check out this birthday card for Munam!'}).catch(()=>{});
+      } else {
+        navigator.clipboard.writeText(location.href).then(()=>alert('Link copied to clipboard'));
+      }
+    });
+
+  </script>
+</body>
+</html>
